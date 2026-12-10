@@ -1,8 +1,17 @@
 
 .secure
 */world/*
-
-
 *.unsafe
-
-
+*.yml
+*.toml
+*.yaml
+*.txt
+*.conf
+*.jar
+*.properties
+*.tar*
+*.gz*
+*.zip*
+*.log
+*.secret
+*.console_history

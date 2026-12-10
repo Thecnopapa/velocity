@@ -1,7 +1,7 @@
 
 start-proxy (){
-	cd $PROJECT_PATH || return 1
-	cd proxy || return 1
+	cd $PROJECT_PATH
+	cd proxy
 	
 	./start "@$"
 
@@ -17,11 +17,11 @@ start (){
 	shift
 	echo " * Starting server: $SERVER_NAME"
 	
-	cd $PROJECT_PATH || return 1
-	cd servers || return 1
-	cd $1 || return 1
+	cd $PROJECT_PATH
 	
-	./start "@$"
+	./servers/$SERVER_NAME/start "@$"
+
+    cd $PROJECT_PATH
 }
 
 
@@ -30,6 +30,13 @@ process-secrets (){
 }
 
 
+attach (){
+    tmux attach -t minecraft
+}
+
+list (){
+    tmux list-windows -t minecraft
+}
 
 
 

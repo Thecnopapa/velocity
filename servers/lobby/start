@@ -1,0 +1,20 @@
+
+echo " * Starting Minecraft server: lobby"
+cd $PROJECT_PATH/servers/lobby
+python $PROJECT_PATH/utils/secrets.py paper lobby
+
+tmux new -A -d -s minecraft -n lobby
+
+if [ -z $(list | grep velocity) ]; then
+    echo " * Starting Lobby server"
+    tmux split-window -t minecraft:lobby -h
+    tmux send-keys -t minecraft:lobby.0 'java -jar server.jar' Enter
+fi
+
+
+
+
+
+
+
+

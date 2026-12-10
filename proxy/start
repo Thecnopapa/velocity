@@ -3,8 +3,11 @@ echo " * Starting Velocity proxy"
 cd $PROJECT_PATH/proxy
 python $PROJECT_PATH/utils/secrets.py velocity
 
+tmux new -A -d -s minecraft -n velocity
 
-
-
-
+if [ -z $(list | grep velocity) ]; then
+    echo " * Starting Velocity server"
+    tmux split-window -t minecraft:velocity -h
+    tmux send-keys -t minecraft:velocity.0 'java -jar velocity.jar' Enter
+fi
 
