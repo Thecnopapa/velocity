@@ -1,0 +1,10 @@
+
+echo " * Starting Velocity proxy"
+cd $PROJECT_PATH/proxy
+python $PROJECT_PATH/utils/secrets.py velocity
+
+
+
+
+
+

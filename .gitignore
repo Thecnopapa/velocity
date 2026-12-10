@@ -1,5 +1,8 @@
 
 .secure
-worlds
-settings
+*/world/*
+
+
+*.unsafe
+
 
