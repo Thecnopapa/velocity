@@ -6,5 +6,5 @@ export SERVER_FILE="server.jar"
 export MIN_MEM="1G"
 export MAX_MEM="4G"
 export SECRETS_NEEDED="" # eg velocity or globals (other than replacements.txt)
-
+export MOD_FOLDER="mods" # plugins for paper family
 

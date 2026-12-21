@@ -1,6 +1,6 @@
 
 .secure/*
-servers
+servers/*
 *.unsafe
 *.tar*
 *.gz*

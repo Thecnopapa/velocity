@@ -2,7 +2,7 @@ import os, sys, glob, subprocess, shutil
 
 
 #print(os.environ)
-secure_folder=os.path.join(os.environ["PROJECT_PATH"], ".secure")
+secure_folder=os.path.join("..", "..", ".secure")
 
 def add_secrets(file, var_files=["globals"]):
     print(f" * Adding secrets to: {file}")
@@ -18,10 +18,14 @@ def add_secrets(file, var_files=["globals"]):
     
     shutil.copy(file, unsafe_file)
     #print(open(unsafe_file).read())
+
+    var_paths = ["./replacements.txt"] + [os.path.join(secure_folder, v+".txt") for v in var_files]
        
-    for var_file in var_files:
+    for var_file in var_paths:
         var_path = os.path.join(secure_folder, var_file+".txt")
-        assert os.path.exists(var_path), f"Secret file ({var_path}) does not exist"
+        if not os.path.exists(var_path):
+            f" * File ({var_path}) NOT found"
+            continue
         for line in open(var_path).read().split("\n"):
             if "=" not in line:
                 continue
@@ -58,7 +62,7 @@ def process_dir(path=None, var_files=["globals"]):
 
 
 if __name__ == "__main__":
-    print(sys.argv)
+    #print(sys.argv)
     var_files = ["globals"] + sys.argv[1:]
 
     process_dir(var_files=var_files)

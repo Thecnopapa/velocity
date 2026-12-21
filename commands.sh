@@ -19,7 +19,7 @@ start (){
 	
 	cd $PROJECT_PATH
 	
-	./servers/$SERVER_NAME/start "@$"
+	./servers/$SERVER_NAME/start.sh "@$"
 
     cd $PROJECT_PATH
 }
@@ -38,6 +38,29 @@ list (){
     tmux list-windows -t minecraft
 }
 
+
+create-server (){
+	cd $PROJECT_PATH
+	if [[ -z "$1" ]]; then
+		echo " * No server name provided"
+	else
+		cd servers || (mkdir servers && cd servers)
+		if [[ -d $1 ]]; then
+			echo " * Server already exists: $1"
+		else
+
+			mkdir $1
+			cd $1
+			template_folder="$PROJECT_PATH/template"
+			cp "$template_folder/vars.sh" .
+			cp "$template_folder/replacements.txt" .
+			ln -sf "$template_folder/start.sh" .
+			chmod +x ./start.sh
+			echo " * New server ready: $1"
+		fi
+	fi
+
+}
 
 
 
