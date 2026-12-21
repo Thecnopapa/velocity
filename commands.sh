@@ -63,7 +63,14 @@ create-server (){
 }
 
 
-
+modpack (){
+	if [[ -f ./vars.sh ]]; then
+		source ./vars.sh
+		python $PROJECT_PATH/utils/install-modpack.py "$@"
+	else
+		echo " * Vars file not found"
+	fi
+}
 
 
 
