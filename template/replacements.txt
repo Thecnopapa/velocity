@@ -1,0 +1,2 @@
+WORLD_NAME="world"
+PORT="25565"
