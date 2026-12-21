@@ -17,7 +17,7 @@ fi
 echo " * Sourced var file: $varfile"
 
 echo " * Starting: $SERVER_NAME"
-python ../../utils/secrets.py globals
+python ../../utils/secrets.py $SECRETS_NEEDED
 
 
 tmux has-session -t $TMUX_SESSION || tmux new -A -d -s $TMUX_SESSION -n $TMUX_NAME
