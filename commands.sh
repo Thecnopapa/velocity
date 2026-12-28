@@ -44,7 +44,8 @@ create-server (){
 	if [[ -z "$1" ]]; then
 		echo " * No server name provided"
 	else
-		cd servers || (mkdir servers && cd servers)
+		mkdir servers || echo "servers dir already exists"
+        cd servers
 		if [[ -d $1 ]]; then
 			echo " * Server already exists: $1"
 		else

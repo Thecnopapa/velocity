@@ -25,7 +25,7 @@ def add_secrets(file, var_files=[]):
         if not os.path.exists(var_file):
             print(f" * File ({var_path}) NOT found")
             continue
-        for line in open(var_path).read().split("\n"):
+        for line in open(var_file).read().split("\n"):
             if "=" not in line:
                 continue
             k, v = line.split("=")
