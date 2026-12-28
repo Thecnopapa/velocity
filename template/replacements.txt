@@ -1,2 +1,4 @@
-WORLD_NAME="world"
-PORT="25565"
+WORLD_NAME=world
+PORT=25565
+DIFFICULTY=easy
+GAMEMODE=survival
